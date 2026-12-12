@@ -8,7 +8,7 @@ export default function PrivateRoute({ children }) {
   if (loading) return null;
 
   if (!isAuthenticated)
-    return <Navigate to="/auth" replace />;
+    return <Navigate to="/login" replace />;
 
   return children;
 }

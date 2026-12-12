@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }) => {
     setToken(null);
     setIsAuthenticated(false);
 
-    if (redirect) navigate("/auth", { replace: true });
+    if (redirect) navigate("/login", { replace: true });
   }, [navigate]);
 
   const login = useCallback((newToken, refreshToken) => {
