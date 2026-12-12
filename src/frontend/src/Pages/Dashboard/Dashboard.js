@@ -1,3 +1,4 @@
+import AssetForgeWordmark from "../../Brand/AssetForgeWordmark";
 import { useEffect, useState, useMemo } from "react";
 import api from "../../api/axios";
 import "./Dashboard.css";
@@ -107,7 +108,7 @@ export default function Dashboard() {
     <div className="dashboard">
 
       <div className="dashboard-header">
-        <h1>Dashboard</h1>
+        <div className="dashboard-brand"><AssetForgeWordmark /><h1>Dashboard</h1></div>
         <button className="logout-btn" onClick={handleLogout}>
           Logout
         </button>

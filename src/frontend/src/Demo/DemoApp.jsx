@@ -1,3 +1,4 @@
+import AssetForgeWordmark from "../Brand/AssetForgeWordmark";
 import { useMemo, useState } from "react";
 import { Link, Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { ThemeToggle } from "../ThemeContext";
@@ -20,7 +21,7 @@ function Entry({ enter, register }) {
   return (
     <main className="af-auth">
       <section className="af-story" aria-labelledby="demo-intro">
-        <div className="af-wordmark"><span aria-hidden="true">A</span>AssetForge</div>
+        <AssetForgeWordmark />
         <div className="af-story-content">
           <h1 id="demo-intro">One place to organize and showcase your digital brands.</h1>
           <div className="af-feature"><span aria-hidden="true">✓</span><div><h2>Workspace dashboard</h2><p>Explore a sample brand catalog as a seller or buyer.</p></div></div>
@@ -29,6 +30,10 @@ function Entry({ enter, register }) {
       </section>
       <section className="af-entry" aria-labelledby="demo-heading">
         <div className="af-entry-card">
+          <div className="af-entry-topline">
+            <AssetForgeWordmark />
+            <ThemeToggle iconOnly />
+          </div>
           <p className="demo-label">AssetForge demo preview</p>
           <h2 id="demo-heading">{register ? "Create a demo workspace" : "Welcome to AssetForge"}</h2>
           <p className="af-caption">No real account or credentials needed. Use fictional data only.</p>
@@ -103,7 +108,7 @@ function Workspace({ role, leave }) {
   return (
     <main className="demo-workspace">
       <header className="demo-header">
-        <div><p className="demo-label">AssetForge demo preview</p><h1>Brand workspace</h1><p>Viewing as a {role}. All data is fictional and stays in this browser.</p></div>
+        <div><AssetForgeWordmark /><p className="demo-label demo-workspace-label">Demo preview</p><h1>Brand workspace</h1><p>Viewing as a {role}. All data is fictional and stays in this browser.</p></div>
         <button type="button" onClick={leave}>Sign out of demo</button>
       </header>
       <section aria-label="Connector status" className="demo-connectors">
@@ -191,13 +196,15 @@ export default function DemoApp() {
     navigate("/login", { replace: true });
   };
 
-  return <>
-    <div className="theme-toolbar"><ThemeToggle /></div>
+  return (
     <Routes>
-      <Route path="/" element={role ? <Workspace key={role} role={role} leave={leave} /> : <Navigate to="/login" replace />} />
+      <Route path="/" element={role ? <>
+        <div className="theme-toolbar"><ThemeToggle /></div>
+        <Workspace key={role} role={role} leave={leave} />
+      </> : <Navigate to="/login" replace />} />
       <Route path="/login" element={role ? <Navigate to="/" replace /> : <Entry key="login" enter={enter} />} />
       <Route path="/register" element={role ? <Navigate to="/" replace /> : <Entry key="register" enter={enter} register />} />
       <Route path="*" element={<Navigate to={role ? "/" : "/login"} replace />} />
     </Routes>
-  </>;
+  );
 }

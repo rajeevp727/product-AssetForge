@@ -6,21 +6,19 @@ import PrivateRoute from "./Pages/Auth/PrivateRoute";
 
 export default function App() {
   return (
-    <>
-      <div className="theme-toolbar"><ThemeToggle /></div>
-      <Routes>
-        <Route path="/login" element={<Auth />} />
-        <Route path="/auth" element={<Auth />} />
+    <Routes>
+      <Route path="/login" element={<Auth />} />
+      <Route path="/auth" element={<Auth />} />
 
-        <Route
-          path="/"
-          element={
-            <PrivateRoute>
-              <Dashboard />
-            </PrivateRoute>
-          }
-        />
-      </Routes>
-    </>
+      <Route
+        path="/"
+        element={
+          <PrivateRoute>
+            <div className="theme-toolbar"><ThemeToggle /></div>
+            <Dashboard />
+          </PrivateRoute>
+        }
+      />
+    </Routes>
   );
 }

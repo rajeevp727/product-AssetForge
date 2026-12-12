@@ -41,11 +41,17 @@ test("demo sign-in and theme persistence never read or overwrite the real token"
   expect(await screen.findByRole("heading", { name: "Welcome to AssetForge" })).toBeInTheDocument();
   expect(screen.queryByLabelText(/password/i)).not.toBeInTheDocument();
   for (const name of ["Google", "GitHub", "Microsoft"]) expect(screen.getByRole("button", { name })).toBeDisabled();
-  fireEvent.click(screen.getByRole("button", { name: "Switch to dark theme" }));
+  const entry = within(screen.getByRole("region", { name: "Welcome to AssetForge" }));
+  const toggle = entry.getByRole("button", { name: "Switch to dark theme" });
+  expect(toggle.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+  expect(entry.getByText("AssetForge", { exact: true }).previousElementSibling).toHaveAttribute("src", expect.stringMatching(/assetforge-icon[.]svg$/));
+  expect(screen.getAllByRole("button", { name: /Switch to (light|dark) theme/ })).toHaveLength(1);
+  fireEvent.click(toggle);
   await enter();
   view.unmount();
   mount();
   expect(await screen.findByRole("heading", { name: "Brand workspace" })).toBeInTheDocument();
+  expect(within(screen.getByRole("main")).getByText("AssetForge", { exact: true })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Switch to light theme" })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Sign out of demo" }));
   expect(await screen.findByRole("heading", { name: "Welcome to AssetForge" })).toBeInTheDocument();
@@ -93,4 +99,12 @@ test("buyer demo registration can browse but cannot write; inquiry is explicitly
   fireEvent.click(screen.getByRole("button", { name: "Simulate inquiry" }));
   expect(screen.getByRole("status")).toHaveTextContent("Nothing was sent.");
   expect(localStorage.getItem(DB_KEY)).toBeNull();
+});
+
+
+test("keeps the icon inside the demo registration card", () => {
+  mount("/register");
+  const card = within(screen.getByRole("region", { name: "Create a demo workspace" }));
+  expect(card.getByRole("button", { name: "Switch to dark theme" }).querySelector("svg")).toBeInTheDocument();
+  expect(screen.getAllByRole("button", { name: /Switch to (light|dark) theme/ })).toHaveLength(1);
 });

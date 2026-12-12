@@ -40,12 +40,6 @@ html[data-theme="dark"] .af-auth {
     repeating-linear-gradient(90deg, #64748b10 0 1px, transparent 1px 64px),
     var(--af-story);
 }
-.af-wordmark { display: flex; gap: 12px; align-items: center; font-size: 24px; font-weight: 700; }
-.af-wordmark span {
-  display: grid; place-items: center; width: 40px; height: 40px;
-  background: linear-gradient(35deg, #2563eb, #0891b2);
-  border-radius: 12px; color: #fff; box-shadow: 0 0 20px #3b82f65e;
-}
 .af-story-content { max-width: 42rem; }
 .af-story-content h1 { font-size: clamp(32px, 4.3vw, 56px); line-height: 1.1; letter-spacing: -.035em; margin-bottom: 32px; }
 .af-feature { display: flex; gap: 16px; margin-block: 20px; align-items: flex-start; }
@@ -81,12 +75,20 @@ html[data-theme="dark"] .af-auth {
 .af-providers button { background: var(--af-input); border: 1px solid var(--af-border); border-radius: 10px; padding: 9px 2px; color: var(--af-text); font-size: 12px; }
 .af-provider-status { font-size: 11px; margin: 8px 0 14px; }
 .af-switch { font-size: 14px; text-align: center; }
-.af-mobile-mark { display: none; }
+.af-entry-topline {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 24px;
+}
+.af-entry-topline .theme-toggle-icon {
+  display: inline-grid; place-items: center; flex: 0 0 auto;
+  width: 44px; height: 44px; padding: 0; border-radius: 12px;
+  border-color: var(--af-border); color: var(--af-text); background: var(--af-input);
+}
+.af-entry-topline .theme-toggle-icon:hover { border-color: var(--af-accent); }
 
 @media (max-width: 1023px) {
   .af-auth { grid-template-columns: minmax(0, 1fr); }
   .af-story { display: none; }
-  .af-mobile-mark { display: flex; justify-content: center; margin-bottom: 24px; }
 }
 @media (max-width: 480px) {
   .af-entry { padding: 16px; }

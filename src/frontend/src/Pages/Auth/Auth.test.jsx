@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Auth from "./Auth";
+import { ThemeProvider } from "../../ThemeContext";
 import { AuthProvider, useAuth } from "./AuthContext";
 import api from "../../api/axios";
 
@@ -16,7 +17,7 @@ function LogoutHarness() {
 }
 
 function renderAuth() {
-  return render(<MemoryRouter><AuthProvider><Auth /></AuthProvider></MemoryRouter>);
+  return render(<MemoryRouter><ThemeProvider><AuthProvider><Auth /></AuthProvider></ThemeProvider></MemoryRouter>);
 }
 
 function typeCredentials() {
@@ -26,6 +27,7 @@ function typeCredentials() {
 
 beforeEach(() => {
   window.localStorage.clear();
+  window.matchMedia = jest.fn().mockReturnValue({ matches: false });
   api.get.mockReset().mockResolvedValue({ data: [] });
   api.post.mockReset();
 });
@@ -76,4 +78,21 @@ test("logout removes session tokens without clearing the theme preference", () =
   expect(window.localStorage.getItem("token")).toBeNull();
   expect(window.localStorage.getItem("refreshToken")).toBeNull();
   expect(window.localStorage.getItem("theme")).toBe("dark");
+});
+
+
+test("puts a single icon-only theme control and shared AssetForge mark inside the auth card", async () => {
+  renderAuth();
+  const card = within(screen.getByRole("region", { name: /Welcome back/ }));
+  const toggle = card.getByRole("button", { name: "Switch to dark theme" });
+  expect(toggle.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+  expect(toggle).toHaveTextContent("");
+  expect(card.getByText("AssetForge", { exact: true }).previousElementSibling).toHaveAttribute("src", expect.stringMatching(/assetforge-icon[.]svg$/));
+  expect(screen.getAllByRole("button", { name: /Switch to (light|dark) theme/ })).toHaveLength(1);
+  fireEvent.click(toggle);
+  expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+  fireEvent.click(card.getByRole("button", { name: "Sign up" }));
+  const signup = within(screen.getByRole("region", { name: "Create account" }));
+  expect(signup.getByRole("button", { name: "Switch to light theme" })).toBeInTheDocument();
+  await waitFor(() => expect(api.get).toHaveBeenCalledTimes(1));
 });

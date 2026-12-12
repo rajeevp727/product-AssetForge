@@ -3,10 +3,13 @@ import { MemoryRouter } from "react-router-dom";
 import App from "./App";
 import { ThemeProvider } from "./ThemeContext";
 
-jest.mock("./Pages/Auth/Auth", () => ({
-  __esModule: true,
-  default: () => <h1>Sign in to AssetForge</h1>,
-}));
+jest.mock("./Pages/Auth/Auth", () => {
+  const { ThemeToggle } = jest.requireActual("./ThemeContext");
+  return {
+    __esModule: true,
+    default: () => <><h1>Sign in to AssetForge</h1><ThemeToggle iconOnly /></>,
+  };
+});
 jest.mock("./Pages/Dashboard/Dashboard", () => ({
   __esModule: true,
   default: () => <h1>Brands dashboard</h1>,

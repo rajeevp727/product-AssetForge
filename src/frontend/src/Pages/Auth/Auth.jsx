@@ -1,3 +1,5 @@
+import AssetForgeWordmark from "../../Brand/AssetForgeWordmark";
+import { ThemeToggle } from "../../ThemeContext";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
@@ -99,7 +101,7 @@ export default function Auth() {
   return (
     <main className="af-auth">
       <section className="af-story" aria-labelledby="af-intro">
-        <div className="af-wordmark"><span aria-hidden="true">A</span>AssetForge</div>
+        <AssetForgeWordmark />
         <div className="af-story-content">
           <h1 id="af-intro">One place to store, organize and deliver all your digital assets.</h1>
           <div className="af-feature">
@@ -116,7 +118,10 @@ export default function Auth() {
 
       <section className="af-entry" aria-labelledby="af-entry-heading">
         <div className="af-entry-card">
-          <div className="af-wordmark af-mobile-mark"><span aria-hidden="true">A</span>AssetForge</div>
+          <div className="af-entry-topline">
+            <AssetForgeWordmark />
+            <ThemeToggle iconOnly />
+          </div>
           <h2 id="af-entry-heading">{isLogin ? "Welcome back 👋" : "Create account"}</h2>
           <p className="af-caption">{isLogin ? "Log in to your workspace" : "Register for an AssetForge workspace"}</p>
           {!legacyAuthEnabled && <p className="af-provider-status">Sign-in is disabled in this build until TriSend is connected.</p>}

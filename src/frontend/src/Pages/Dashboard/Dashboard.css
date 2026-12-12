@@ -173,3 +173,4 @@ a:visited .brand-name {
 .auth-card button:hover {
   background: #1258a8;
 }
+.dashboard-brand h1 { margin-top: 14px; }
