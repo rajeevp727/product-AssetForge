@@ -14,3 +14,52 @@ a {
   text-decoration: none;
   color: inherit;
 }
+
+.theme-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 20px;
+}
+.theme-toggle {
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: Canvas;
+  color: CanvasText;
+  cursor: pointer;
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 3px;
+}
+
+html[data-theme="light"] body {
+  background: #f8fafc;
+  color: #0f172a;
+}
+html[data-theme="light"] .auth-page {
+  background: radial-gradient(circle at 20% 20%, #dbeafe, #f8fafc 70%);
+}
+html[data-theme="light"] :is(.auth-card, .page, .dashboard, .card, .brands-table thead) {
+  background: #fff;
+  color: #0f172a;
+}
+html[data-theme="light"] .auth-card {
+  box-shadow: 0 20px 60px #0f172a26;
+}
+html[data-theme="light"] .auth-form :is(input, select) {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+html[data-theme="light"] .navbar {
+  background: #fff;
+  border-color: #cbd5e1;
+}
+html[data-theme="light"] :is(.brands-table td, .brands-table thead, .card) {
+  border-color: #cbd5e1;
+}
+html[data-theme="light"] :is(.subtitle, .brands-table th) { color: #475569; }
+html[data-theme="light"] :is(.logo, .visit-btn) { color: #1d4ed8; }
+html[data-theme="light"] .count-badge { background: #dbeafe; }
+html[data-theme="light"] :is(.auth-error, .error-text) { color: #b91c1c; }
