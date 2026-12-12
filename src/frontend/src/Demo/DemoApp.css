@@ -1,0 +1,17 @@
+.demo-workspace{max-width:1120px;margin:0 auto;padding:72px clamp(16px,5vw,54px) 48px;color:var(--theme-text,#172554);font-family:system-ui,sans-serif}
+.demo-header,.demo-toolbar,.demo-connectors,.demo-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.demo-header{justify-content:space-between;margin-bottom:18px}
+.demo-header h1{margin:5px 0;font-size:clamp(1.8rem,5vw,2.7rem)}
+.demo-label{text-transform:uppercase;font-weight:700;letter-spacing:.11em;font-size:.73rem}
+.demo-connectors,.demo-form,.demo-table-wrap{border:1px solid #94a3b8;border-radius:12px;padding:16px;margin:12px 0}
+.demo-toolbar{padding:8px 0}
+.demo-form{display:grid;gap:10px;max-width:650px}
+.demo-toolbar label,.demo-form label{display:grid;gap:4px}
+.demo-workspace button,.demo-workspace input,.demo-workspace select,.demo-workspace textarea{font:inherit;color:inherit;background:transparent;border:1px solid #94a3b8;border-radius:7px;padding:8px 10px}
+.demo-workspace button{cursor:pointer}
+.demo-workspace button:hover,.demo-workspace button:focus-visible{outline:2px solid #4f7ffb;outline-offset:1px}
+.demo-table-wrap{overflow:auto;padding:0}
+.demo-table-wrap table{width:100%;border-collapse:collapse}
+.demo-table-wrap th,.demo-table-wrap td{padding:12px;text-align:left;border-bottom:1px solid #94a3b855}
+[data-theme=dark] .demo-workspace{color:#eaf0ff}
+[data-theme=dark] .demo-workspace select option{background:#182235}
