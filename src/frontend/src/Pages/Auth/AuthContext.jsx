@@ -14,7 +14,8 @@ export const AuthProvider = ({ children }) => {
 
   // ---------- STABLE FUNCTIONS ----------
   const logout = useCallback((redirect = true) => {
-    localStorage.clear();
+    localStorage.removeItem("token");
+    localStorage.removeItem("refreshToken");
     delete api.defaults.headers.common["Authorization"];
 
     setToken(null);

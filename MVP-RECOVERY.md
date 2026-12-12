@@ -9,6 +9,12 @@
 - The login form no longer pre-fills demonstration credentials.
 - From src/frontend: `CI=true npm test -- --watchAll=false --runInBand` and `CI=true npm run build`.
 
+## Rebuilt login screen
+
+- The recovery branch reconstructs the current site's 60/40 split-screen, blue brand treatment, centered auth card, and mobile layout from the live build. It is a reconstruction, not the original Vite source.
+- Seven frontend tests cover routing, theme persistence, form states, rejected sign-in, registration handling, and logout. Password-based test scenarios use mocks. The legacy backend stores passwords directly; the recovery build does not submit credentials to it. Social buttons are visibly unavailable until there is real TriSend integration.
+- Browser-level visual comparison and real provider sign-in remain required.
+
 ## Before a demo deployment
 
 - Restore or reproduce the newer split-screen login UI and its intended dashboard/brand flow on a preview; verify desktop and mobile against the live design.

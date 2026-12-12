@@ -5,6 +5,10 @@ import api from "../../api/axios";
 import "./Auth.css";
 import { parseApiError } from "../../utils/apiError";
 
+// The old API stores passwords directly. Never expose that path in a preview or production build.
+const legacyAuthEnabled = process.env.NODE_ENV === "test" ||
+  (process.env.NODE_ENV === "development" && process.env.REACT_APP_ENABLE_LOCAL_LEGACY_AUTH === "true");
+
 const fallbackRoles = [
   { id: 0, name: "Admin" },
   { id: 1, name: "User" },
@@ -21,18 +25,21 @@ export default function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const [roles, setRoles] = useState(fallbackRoles);
   const [selectedRole, setSelectedRole] = useState(1);
 
   // focus input when mode changes
   useEffect(() => {
-    emailRef.current?.focus();
-    setError("");
+    if (legacyAuthEnabled) emailRef.current?.focus();
   }, [isLogin]);
 
   // load roles (optional API)
   useEffect(() => {
+    if (!legacyAuthEnabled) return;
     const loadRoles = async () => {
       try {
         const res = await api.get("/meta/registration-roles");
@@ -52,7 +59,10 @@ export default function Auth() {
 
   const handleSubmit = async e => {
     e.preventDefault();
+    if (!legacyAuthEnabled || submitting) return;
     setError("");
+    setNotice("");
+    setSubmitting(true);
     try {
       if (isLogin) {
         const res = await api.post("api/Auth/login", { email, password });
@@ -65,84 +75,95 @@ export default function Auth() {
           password,
           requestedRole: selectedRole
         });
+        setPassword("");
+        setShowPassword(false);
         setIsLogin(true);
-        setError("Account created. Please login.");
+        setNotice("Account created. You can now sign in.");
       }
 
     } catch (err) {
-      console.error(err);
       setError(parseApiError(err));
+    } finally {
+      setSubmitting(false);
     }
   };
 
+  const switchMode = () => {
+    setNotice("");
+    setError("");
+    setPassword("");
+    setShowPassword(false);
+    setIsLogin(current => !current);
+  };
+
   return (
-    <div className="auth-page">
-
-      <div className="auth-card">
-
-        {/* LEFT PANEL */}
-        <div className="auth-left">
-          <div className="auth-left-content">
-            <h1>{isLogin ? "Welcome Back" : "Join AssetForge"}</h1>
-
-            <p>
-              {isLogin
-                ? "Manage and track your business brands effortlessly."
-                : "Create an account and start managing your brands."}
-            </p>
-
-            <button
-              className="switch-mode"
-              onClick={() => setIsLogin(prev => !prev)}
-            >
-              {isLogin ? "Create Account" : "Sign In"}
-            </button>
+    <main className="af-auth">
+      <section className="af-story" aria-labelledby="af-intro">
+        <div className="af-wordmark"><span aria-hidden="true">A</span>AssetForge</div>
+        <div className="af-story-content">
+          <h1 id="af-intro">One place to store, organize and deliver all your digital assets.</h1>
+          <div className="af-feature">
+            <span aria-hidden="true">✓</span>
+            <div><h2>Unified Dashboard</h2><p>Manage your projects from one dashboard.</p></div>
+          </div>
+          <div className="af-feature">
+            <span aria-hidden="true">✓</span>
+            <div><h2>Workspace Access</h2><p>Sign in to access your workspace and brands.</p></div>
           </div>
         </div>
+        <footer>© 2026 Omega Technologies</footer>
+      </section>
 
-        {/* RIGHT PANEL */}
-        <div className="auth-right">
-          <form className="auth-form" onSubmit={handleSubmit}>
+      <section className="af-entry" aria-labelledby="af-entry-heading">
+        <div className="af-entry-card">
+          <div className="af-wordmark af-mobile-mark"><span aria-hidden="true">A</span>AssetForge</div>
+          <h2 id="af-entry-heading">{isLogin ? "Welcome back 👋" : "Create account"}</h2>
+          <p className="af-caption">{isLogin ? "Log in to your workspace" : "Register for an AssetForge workspace"}</p>
+          {!legacyAuthEnabled && <p className="af-provider-status">Sign-in is disabled in this build until TriSend is connected.</p>}
+          <form className="af-form" onSubmit={handleSubmit}>
+            <label htmlFor="af-email">Email address</label>
+            <input id="af-email" type="email" ref={emailRef} value={email}
+              autoComplete="email" placeholder="you@example.com" disabled={!legacyAuthEnabled}
+              onChange={event => setEmail(event.target.value)} required />
 
-            <h2>{isLogin ? "Login" : "Register"}</h2>
+            <label htmlFor="af-password">Password</label>
+            <div className="af-password">
+              <input id="af-password" type={showPassword ? "text" : "password"} value={password}
+                autoComplete={isLogin ? "current-password" : "new-password"} disabled={!legacyAuthEnabled}
+                onChange={event => setPassword(event.target.value)} required />
+              <button type="button" disabled={!legacyAuthEnabled} onClick={() => setShowPassword(current => !current)}>
+                {showPassword ? "Hide" : "Show"} password
+              </button>
+            </div>
 
-            <input
-              ref={emailRef}
-              placeholder="Email"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              required
-            />
-
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              required
-            />
-
-            {!isLogin && (
-              <select
-                value={selectedRole}
-                onChange={e => setSelectedRole(Number(e.target.value))}
-              >
-                {roles.map(r => (
-                  <option key={r.id} value={r.id}>{r.name}</option>
-                ))}
+            {!isLogin && <>
+              <label htmlFor="af-role">Requested role</label>
+              <select id="af-role" value={selectedRole} disabled={!legacyAuthEnabled}
+                onChange={event => setSelectedRole(Number(event.target.value))}>
+                {roles.map(role => <option key={role.id} value={role.id}>{role.name}</option>)}
               </select>
-            )}
+            </>}
 
-            {error && <div className="auth-error">{error}</div>}
-
-            <button className="auth-submit">
-              {isLogin ? "Login" : "Create Account"}
+            {error && <p role="alert" className="af-error">{error}</p>}
+            {notice && <p role="status">{notice}</p>}
+            <button className="af-action" type="submit" disabled={!legacyAuthEnabled || submitting || !email.trim() || !password}>
+              {submitting ? "Please wait…" : isLogin ? "Continue" : "Create account"}
             </button>
-
           </form>
-        </div>
 
-      </div>
-    </div>
+          <div className="af-divider"><span>OR CONTINUE WITH</span></div>
+          <div className="af-providers" aria-describedby="af-provider-status">
+            <button type="button" disabled>Google</button>
+            <button type="button" disabled>GitHub</button>
+            <button type="button" disabled>Microsoft</button>
+          </div>
+          <p className="af-provider-status" id="af-provider-status">Social sign-in is not configured on this recovery build.</p>
+          <p className="af-switch">
+            {isLogin ? "Don’t have an account?" : "Already have an account?"}{" "}
+            <button type="button" onClick={switchMode} disabled={submitting}>{isLogin ? "Sign up" : "Log in"}</button>
+          </p>
+        </div>
+      </section>
+    </main>
   );
 }
