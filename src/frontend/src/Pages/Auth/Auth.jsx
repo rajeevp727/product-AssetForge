@@ -1,3 +1,4 @@
+import ProviderButtons from "../../Brand/ProviderButtons";
 import AssetForgeWordmark from "../../Brand/AssetForgeWordmark";
 import { ThemeToggle } from "../../ThemeContext";
 import { useEffect, useRef, useState } from "react";
@@ -157,11 +158,7 @@ export default function Auth() {
           </form>
 
           <div className="af-divider"><span>OR CONTINUE WITH</span></div>
-          <div className="af-providers" aria-describedby="af-provider-status">
-            <button type="button" disabled>Google</button>
-            <button type="button" disabled>GitHub</button>
-            <button type="button" disabled>Microsoft</button>
-          </div>
+          <ProviderButtons describedBy="af-provider-status" />
           <p className="af-provider-status" id="af-provider-status">Social sign-in is not configured on this recovery build.</p>
           <p className="af-switch">
             {isLogin ? "Don’t have an account?" : "Already have an account?"}{" "}

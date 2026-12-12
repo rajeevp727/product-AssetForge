@@ -1,3 +1,4 @@
+import ProviderButtons from "../Brand/ProviderButtons";
 import AssetForgeWordmark from "../Brand/AssetForgeWordmark";
 import { useMemo, useState } from "react";
 import { Link, Navigate, Route, Routes, useNavigate } from "react-router-dom";
@@ -45,9 +46,7 @@ function Entry({ enter, register }) {
             <button className="af-action" type="submit">{register ? "Create demo workspace" : "Enter demo"}</button>
           </form>
           <div className="af-divider"><span>PLACEHOLDER CONNECTORS</span></div>
-          <div className="af-providers" aria-label="Unavailable social sign-in providers">
-            {["Google", "GitHub", "Microsoft"].map(name => <button key={name} type="button" disabled>{name}</button>)}
-          </div>
+          <ProviderButtons />
           <p className="af-provider-status">TriSend and social sign-in are not connected. No data is sent.</p>
           <p className="af-switch">{register ? <Link to="/login">Back to demo sign-in</Link> : <Link to="/register">Try demo registration</Link>}</p>
         </div>

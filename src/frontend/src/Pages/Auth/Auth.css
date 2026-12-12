@@ -72,7 +72,14 @@ html[data-theme="dark"] .af-auth {
 .af-divider { display: flex; align-items: center; gap: 10px; margin: 20px 0 12px; font-size: 10px; letter-spacing: 0.09em; }
 .af-divider::before, .af-divider::after { content: ""; flex: 1; border-top: 1px solid var(--af-border); }
 .af-providers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.af-providers button { background: var(--af-input); border: 1px solid var(--af-border); border-radius: 10px; padding: 9px 2px; color: var(--af-text); font-size: 12px; }
+.af-providers :is(button, a) {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--af-input); border: 1px solid var(--af-border); border-radius: 10px;
+  min-height: 42px; padding: 8px 3px; color: var(--af-text); font-size: 12px; line-height: 1.2; text-decoration: none;
+}
+.af-providers a:hover, .af-providers a:focus-visible { border-color: var(--af-accent); }
+.af-provider-mark { width: 15px; height: 15px; flex: 0 0 15px; }
+@media (max-width: 365px) { .af-providers :is(button, a) { flex-direction: column; gap: 4px; } }
 .af-provider-status { font-size: 11px; margin: 8px 0 14px; }
 .af-switch { font-size: 14px; text-align: center; }
 .af-entry-topline {
