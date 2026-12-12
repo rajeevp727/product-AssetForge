@@ -1,3 +1,4 @@
+import ProviderButtons from "../../Brand/ProviderButtons";
 import AssetForgeWordmark from "../../Brand/AssetForgeWordmark";
 import { ThemeToggle } from "../../ThemeContext";
 import { useEffect, useRef, useState } from "react";
@@ -10,6 +11,8 @@ import { parseApiError } from "../../utils/apiError";
 // The old API stores passwords directly. Never expose that path in a preview or production build.
 const legacyAuthEnabled = process.env.NODE_ENV === "test" ||
   (process.env.NODE_ENV === "development" && process.env.REACT_APP_ENABLE_LOCAL_LEGACY_AUTH === "true");
+
+const connectedPreview = process.env.REACT_APP_ASSETFORGE_AUTH_PREVIEW === "true";
 
 const fallbackRoles = [
   { id: 0, name: "Admin" },
@@ -24,6 +27,7 @@ export default function Auth() {
   const emailRef = useRef(null);
 
   const [isLogin, setIsLogin] = useState(true);
+  const [providerAvailability, setProviderAvailability] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -33,6 +37,16 @@ export default function Auth() {
 
   const [roles, setRoles] = useState(fallbackRoles);
   const [selectedRole, setSelectedRole] = useState(1);
+
+  useEffect(() => {
+    if (!connectedPreview) return;
+    const controller = new AbortController();
+    fetch("/api/auth/session", { signal: controller.signal, cache: "no-store" })
+      .then(response => response.ok ? response.json() : null)
+      .then(status => setProviderAvailability(status?.configured === true))
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
 
   // focus input when mode changes
   useEffect(() => {
@@ -157,14 +171,11 @@ export default function Auth() {
           </form>
 
           <div className="af-divider"><span>OR CONTINUE WITH</span></div>
-          <div className="af-providers" aria-describedby="af-provider-status">
-            <button type="button" disabled>Google</button>
-            <button type="button" disabled>GitHub</button>
-            <button type="button" disabled>Microsoft</button>
-          </div>
-          {process.env.REACT_APP_ASSETFORGE_AUTH_PREVIEW === "true" ?
-            <p className="af-provider-status" id="af-provider-status"><a href="/connected">Google and Microsoft via TriSend</a></p> :
-            <p className="af-provider-status" id="af-provider-status">Social sign-in is not configured on this recovery build.</p>}
+          <ProviderButtons available={providerAvailability} describedBy="af-provider-status" />
+          <p className="af-provider-status" id="af-provider-status">
+            {providerAvailability ? "Google and Microsoft use TriSend. GitHub is not connected." :
+              "Social sign-in is not configured on this build."}
+          </p>
           <p className="af-switch">
             {isLogin ? "Don’t have an account?" : "Already have an account?"}{" "}
             <button type="button" onClick={switchMode} disabled={submitting}>{isLogin ? "Sign up" : "Log in"}</button>

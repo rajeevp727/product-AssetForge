@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ProviderButtons from "../../Brand/ProviderButtons";
 import AssetForgeWordmark from "../../Brand/AssetForgeWordmark";
 import { ThemeToggle } from "../../ThemeContext";
 import "../Auth/Auth.css";
@@ -60,10 +61,7 @@ export default function ConnectedAuth() {
             <p className="af-provider-status">This session is separate from the sample workspace.</p>
             <button className="af-action" type="button" disabled={signingOut} onClick={logout}>Sign out</button>
           </> : session.configured ?
-            <div className="af-form">
-              <a href="/api/auth/start?provider=google">Continue with Google</a>
-              <a href="/api/auth/start?provider=microsoft">Continue with Microsoft</a>
-            </div>
+            <ProviderButtons available showGitHub={false} />
             : <p className="af-provider-status" role="status">Google and Microsoft sign-in are not enabled on this preview.</p>}
           <p className="af-switch"><a href="/login">Back to AssetForge</a></p>
         </div>
