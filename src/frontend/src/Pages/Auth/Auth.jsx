@@ -162,7 +162,9 @@ export default function Auth() {
             <button type="button" disabled>GitHub</button>
             <button type="button" disabled>Microsoft</button>
           </div>
-          <p className="af-provider-status" id="af-provider-status">Social sign-in is not configured on this recovery build.</p>
+          {process.env.REACT_APP_ASSETFORGE_AUTH_PREVIEW === "true" ?
+            <p className="af-provider-status" id="af-provider-status"><a href="/connected">Google and Microsoft via TriSend</a></p> :
+            <p className="af-provider-status" id="af-provider-status">Social sign-in is not configured on this recovery build.</p>}
           <p className="af-switch">
             {isLogin ? "Don’t have an account?" : "Already have an account?"}{" "}
             <button type="button" onClick={switchMode} disabled={submitting}>{isLogin ? "Sign up" : "Log in"}</button>
